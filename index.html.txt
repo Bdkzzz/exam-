@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Compass: Graduate Tracker</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; color: #333; margin: 20px; }
+        .dashboard { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .exam-card { border: 1px solid #ddd; padding: 15px; margin: 15px 0; border-radius: 8px; background: #fafafa; }
+        .countdown { font-weight: bold; color: #e74c3c; font-size: 1.2em; }
+        .trend-box { background: #e8f4fd; padding: 10px; margin-top: 10px; border-left: 5px solid #3498db; font-size: 0.9em; }
+        .notes-link { color: #2980b9; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <h1>🚀 Exam Compass Dashboard</h1>
+        
+        <div class="exam-card">
+            <h2>SSC CGL 2026 (Central Govt)</h2>
+            <p><strong>Target Date:</strong> June 15, 2026 (Tentative)</p>
+            <div id="ssc-timer" class="countdown">Calculating...</div>
+            <div class="trend-box">
+                <strong>5-Year Trend:</strong> Shift towards "Calculation-heavy" Math and "Factual" General Awareness. High-frequency: Geometry, Current Affairs (last 8 months), and Cloze Tests.
+            </div>
+            <p>📚 <a class="notes-link" href="#">Important Notes: Modern History & Mensuration Formulas</a></p>
+        </div>
+
+        <div class="exam-card">
+            <h2>APSC CCE 2026 (Assam State)</h2>
+            <p><strong>Target Date:</strong> Jan 30, 2026 (Notification Window)</p>
+            <div id="apsc-timer" class="countdown">Calculating...</div>
+            <div class="trend-box">
+                <strong>5-Year Trend:</strong> Analytical UPSC-style questions. High-frequency: Assam History (Ahom Era), Geography of NE India, and Sustainable Development.
+            </div>
+            <p>📚 <a class="notes-link" href="#">Important Notes: Treaty of Yandabo & Assam Geography</a></p>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdowns() {
+            const exams = [
+                { id: 'ssc-timer', date: 'June 15, 2026' },
+                { id: 'apsc-timer', date: 'January 30, 2026' }
+            ];
+            exams.forEach(exam => {
+                const target = new Date(exam.date).getTime();
+                const now = new Date().getTime();
+                const diff = target - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById(exam.id).innerHTML = days + " Days Remaining";
+            });
+        }
+        setInterval(updateCountdowns, 1000);
+        updateCountdowns();
+    </script>
+</body>
+</html>
